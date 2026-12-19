@@ -20,6 +20,7 @@ juce_add_plugin(SpongePunch
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD FALSE)
+juce_generate_juce_header(SpongePunch)
 
 target_sources(SpongePunch PRIVATE
     Source/PluginProcessor.cpp
