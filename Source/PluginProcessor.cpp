@@ -105,3 +105,7 @@ void SpongePunchAudioProcessor::applyArtistPreset(int p)
 void SpongePunchAudioProcessor::getStateInformation(juce::MemoryBlock& d){ auto s=parameters.copyState(); juce::MemoryOutputStream out(d,true); s.writeToStream(out); }
 void SpongePunchAudioProcessor::setStateInformation(const void* data,int size){ auto s=juce::ValueTree::readFromData(data,(size_t)size); if(s.isValid()) parameters.replaceState(s); }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){ return new SpongePunchAudioProcessor(); }
+juce::AudioProcessorEditor* SpongePunchAudioProcessor::createEditor()
+{
+    return new SpongePunchAudioProcessorEditor(*this);
+}
